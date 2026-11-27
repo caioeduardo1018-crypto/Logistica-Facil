@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Crie, edite, organize e exporte seus próprios materiais no Logística Fácil.">
+  <meta name="theme-color" content="#102b4e"><title>Meu conteúdo | Logística Fácil</title>
+  <link rel="icon" type="image/png" href="../img/logistica-facil-logo.png"><link rel="stylesheet" href="../CSS/style.css">
+  <script src="../JS/app.js" defer></script><script src="../JS/core/operations-db.js" defer></script><script src="../JS/my-content.js" defer></script><link rel="manifest" href="../manifest.json">
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+  <a class="brand" href="../index.html"><img src="../img/logistica-facil-logo.png" alt=""><span><strong>Logística Fácil</strong><small>Conhecimento em movimento</small></span></a>
+  <button class="mobile-menu" aria-expanded="false" aria-controls="main-nav">Menu</button><nav class="main-nav" id="main-nav" aria-label="Navegação principal"><a href="../index.html">Início</a><a href="../index.html#referencia-tecnica">Conhecimento técnico</a><a href="../ferramentas/index.html">Ferramentas</a><a href="../ferramentas/navegador/index.html">Laboratório</a><a href="index.html" aria-current="page">Meu conteúdo</a><a href="../consulta/glossario.html">Glossário</a><details class="nav-more"><summary>Mais</summary><div class="nav-more-menu"><a href="../buscar.html">Pesquisar no portal</a><a href="../consulta/glossario.html">Glossário</a><a href="../produtividade/historico.html">Histórico</a></div></details><form class="global-search-form" action="../buscar.html" method="get" role="search"><label class="visually-hidden" for="global-site-search">Pesquisar no Logística Fácil</label><input id="global-site-search" name="q" type="search" placeholder="Pesquisar..." autocomplete="off"><button type="submit" aria-label="Pesquisar">⌕</button></form></nav>
+</div></header>
+<main class="page-wrap personal-library-page">
+  <div class="page-title"><span class="eyebrow">Biblioteca pessoal</span><h1>Meu conteúdo</h1><p>Crie suas próprias anotações, materiais de trabalho, procedimentos e documentos. Tudo é salvo localmente neste navegador.</p></div>
+  <div class="callout"><strong>Privacidade e armazenamento:</strong> os documentos ficam neste navegador e neste dispositivo usando IndexedDB. Não existe sincronização em nuvem nem criptografia própria dos documentos. Evite armazenar senhas ou informações confidenciais. Exporte backups JSON regularmente para não depender de um único dispositivo ou perfil do navegador.</div>
+  <div class="library-toolbar no-print">
+    <button class="btn btn-primary" id="new-document">＋ Novo documento</button>
+    <button class="btn btn-outline" id="export-library">Exportar backup JSON</button>
+    <label class="btn btn-outline file-button" for="import-library">Importar backup JSON</label>
+    <input id="import-library" type="file" accept="application/json,.json" hidden>
+    <span id="library-status" class="small-muted" role="status" aria-live="polite">Abrindo biblioteca...</span>
+  </div>
+  <div class="library-layout">
+    <aside class="library-sidebar tool-panel no-print">
+      <div class="field"><label for="library-filter">Pesquisar nos meus documentos</label><input id="library-filter" type="search" placeholder="Título, texto ou etiqueta..."></div>
+      <div class="field"><label for="library-category-filter">Categoria</label><select id="library-category-filter"><option value="all">Todas</option><option>Anotações</option><option>Operações</option><option>Gestão</option><option>Tecnologia</option><option>Procedimentos</option><option>Trabalho</option><option>Outros</option></select></div>
+      <label class="favorite-filter"><input id="favorites-only" type="checkbox"> Mostrar apenas favoritos</label>
+      <div class="library-list-heading"><h2>Documentos</h2><span id="document-count">0</span></div>
+      <div id="document-list" class="document-list"><p class="small-muted">Carregando documentos...</p></div>
+    </aside>
+    <section class="editor-panel tool-panel" aria-label="Editor de documentos">
+      <div class="editor-topbar no-print">
+        <div><span class="eyebrow">Editor pessoal</span><p id="save-state" class="save-state" role="status" aria-live="polite">Nenhum documento aberto.</p></div>
+        <div class="editor-actions"><button class="btn btn-outline btn-small" id="favorite-document" disabled>☆ Favoritar</button><button class="btn btn-danger btn-small" id="delete-document" disabled>Excluir</button></div>
+      </div>
+      <form id="document-form">
+        <div class="field"><label for="document-title">Título</label><input id="document-title" maxlength="180" placeholder="Ex.: Procedimento de recebimento de mercadorias" required></div>
+        <div class="editor-meta-grid">
+          <div class="field"><label for="document-category">Categoria</label><select id="document-category"><option>Anotações</option><option>Operações</option><option>Gestão</option><option>Tecnologia</option><option>Procedimentos</option><option>Trabalho</option><option>Outros</option></select></div>
+          <div class="field"><label for="document-status">Situação</label><select id="document-status"><option value="rascunho">Rascunho</option><option value="publicado">Finalizado</option></select></div>
+          <div class="field"><label for="document-tags">Etiquetas</label><input id="document-tags" placeholder="estoque, recebimento, procedimento"></div>
+        </div>
+        <div class="editor-heading-row"><div><h2>Conteúdo</h2><p class="small-muted">Aceita Markdown básico. Use “Inserir imagem” para reutilizar arquivos da Biblioteca de imagens; a exportação HTML incorpora as imagens, mas a exportação Markdown mantém referências locais.</p></div><button class="btn btn-outline btn-small no-print" type="button" id="toggle-preview">Visualizar</button></div>
+        <div class="editor-format-toolbar no-print" role="toolbar" aria-label="Formatação do conteúdo"><button type="button" data-format="bold" title="Negrito"><b>B</b></button><button type="button" data-format="italic" title="Itálico"><i>I</i></button><button type="button" data-format="heading" title="Título de seção">H</button><button type="button" data-format="list" title="Lista com marcadores">Lista</button><button type="button" data-format="quote" title="Citação">Citação</button><button type="button" data-format="code" title="Código">Código</button><button type="button" id="insert-media" title="Inserir imagem da biblioteca">Inserir imagem</button></div>
+        <div class="field"><label class="visually-hidden" for="document-content">Texto do documento</label><textarea id="document-content" rows="18" maxlength="500000" placeholder="# Meu material\n\nEscreva aqui suas anotações, explicações, fórmulas, procedimentos ou referências..."></textarea></div>
+        <div id="document-preview" class="markdown-preview" hidden><div class="preview-header"><strong>Pré-visualização</strong><span class="small-muted">Formatação Markdown básica</span></div><div id="preview-content"></div></div>
+        <div class="editor-bottom-actions no-print"><button class="btn btn-primary" type="submit" id="save-document">Salvar documento</button><button class="btn btn-outline" type="button" id="download-markdown" disabled>Exportar Markdown</button><button class="btn btn-outline" type="button" id="download-html" disabled>Exportar HTML</button><button class="btn btn-outline" type="button" id="print-document" disabled>Imprimir / PDF</button></div>
+      </form>
+      <div class="editor-footnote"><span>Salvamento automático de rascunho enquanto você digita.</span><span>O backup desta biblioteca inclui os documentos e as imagens que eles utilizam. A Base Operacional tem um backup separado com todas as imagens.</span></div>
+    </section>
+  </div>
+</main>
+<dialog id="media-picker-dialog" class="media-dialog"><div class="media-picker-head"><div><h2>Inserir imagem</h2><p class="small-muted">Selecione uma imagem já cadastrada na Biblioteca de imagens.</p></div><button type="button" class="btn btn-outline btn-small" id="close-media-picker">Fechar</button></div><label>Pesquisar imagem<input id="media-picker-search" type="search" placeholder="Nome, categoria ou etiqueta"></label><div id="media-picker-list" class="media-picker-list"></div><div class="form-actions"><button class="btn btn-primary" type="button" id="confirm-insert-media" disabled>Inserir no documento</button></div></dialog>
+<footer class="site-footer"><div class="footer-inner"><div class="footer-brand"><strong>Logística Fácil</strong><p>Conhecimento, ferramentas e produtividade para a área de Logística.</p><p>Ferramentas de apoio operacional e estimativas. Valide parâmetros, fontes e regras aplicáveis antes do uso operacional.</p></div><div class="footer-column"><b>Explorar</b><a href="../index.html#referencia-tecnica">Conteúdos</a><a href="../ferramentas/index.html">Ferramentas</a><a href="../ferramentas/navegador/index.html">Laboratório</a></div><div class="footer-column"><b>Organizar</b><a href="index.html">Meu conteúdo</a><a href="../buscar.html">Pesquisar</a><a href="../produtividade/historico.html">Histórico</a></div></div><p class="footer-copy">© <span data-current-year>2026</span> Logística Fácil · Dados pessoais armazenados localmente neste navegador.</p></footer>
+</body></html>

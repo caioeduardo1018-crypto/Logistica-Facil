@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR" data-lf-test="true">
+<head><meta charset="utf-8"><title>Teste automatizado — Logística Fácil</title></head>
+<body>
+<pre id="result">Executando testes...</pre>
+<script src="../JS/core/operations-db.js"></script>
+<script src="../JS/core/file-import.js"></script>
+<script>
+(async () => {
+  const output = document.getElementById('result');
+  const results = [];
+  const assert = (condition, message) => { if (!condition) throw new Error(message); results.push(`OK — ${message}`); };
+  const rejects = async (callback, expected) => {
+    try { await callback(); throw new Error(`Era esperado erro: ${expected}`); }
+    catch (error) { if (!String(error.message).includes(expected)) throw error; results.push(`OK — rejeita ${expected}`); }
+  };
+  try {
+    const api = window.LFOperations;
+    await new Promise((resolve, reject) => { const request = indexedDB.deleteDatabase('lf-operations-test-v1'); request.onsuccess = resolve; request.onerror = () => reject(request.error); request.onblocked = () => reject(new Error('Feche outra aba do teste automatizado e tente novamente.')); });
+    await api.db();
+    const warehouse = await api.saveWarehouse({ code: 'W1', name: 'Armazém 1' });
+    const warehouse2 = await api.saveWarehouse({ code: 'W2', name: 'Armazém 2' });
+    const loc = await api.saveLocation({ warehouseId: warehouse.id, code: 'A-01' });
+    const duplicateLoc1 = await api.saveLocation({ warehouseId: warehouse.id, code: 'R-01' });
+    const duplicateLoc2 = await api.saveLocation({ warehouseId: warehouse2.id, code: 'R-01' });
+    const loc2 = await api.saveLocation({ warehouseId: warehouse.id, code: 'A-02' });
+    const locW2 = await api.saveLocation({ warehouseId: warehouse2.id, code: 'B-01' });
+    const product = await api.saveProduct({ sku: 'TEST-COST', description: 'Produto teste', unit: 'UN' });
+    await api.createMovement({ type: 'opening', sku: product.sku, quantity: 10, toLocationId: loc.id, unitCost: 2, effectiveAt: '2026-11-10T10:00:00' });
+    const exit = await api.createMovement({ type: 'exit', sku: product.sku, quantity: 3, fromLocationId: loc.id, effectiveAt: '2026-11-10T11:00:00' });
+    assert(exit.unitCost === 2, 'saída recebe custo médio quando a cobertura de custo é completa');
+    const balance = (await api.balanceRows()).find(row => row.sku === product.sku && row.locationId === loc.id);
+    assert(balance.quantity === 7 && balance.averageCost === 2 && balance.inventoryValue === 14, 'saldo e valor do estoque permanecem coerentes');
+
+    const weighted = await api.saveProduct({ sku: 'TEST-WAVG', description: 'Média por SKU e armazém' });
+    await api.createMovement({ type: 'opening', sku: weighted.sku, quantity: 10, toLocationId: loc.id, unitCost: 2, effectiveAt: '2026-11-10T10:00:00' });
+    await api.createMovement({ type: 'opening', sku: weighted.sku, quantity: 10, toLocationId: loc2.id, unitCost: 4, stockStatus: 'blocked', effectiveAt: '2026-11-10T10:00:00' });
+    const weightedExit = await api.createMovement({ type: 'exit', sku: weighted.sku, quantity: 5, fromLocationId: loc.id, effectiveAt: '2026-11-10T11:00:00' });
+    const weightedRows = (await api.balanceRows()).filter(row => row.sku === weighted.sku);
+    assert(weightedExit.unitCost === 3 && weightedRows.every(row => row.averageCost === 3), 'custo médio móvel é calculado por SKU e armazém, não por endereço isolado');
+    assert(weightedRows.reduce((sum, row) => sum + row.inventoryValue, 0) === 45, 'valor por endereço reconcilia com o valor total do armazém');
+    assert(weightedRows.some(row => row.stockStatus === 'blocked') && weightedRows.every(row => row.averageCost === 3), 'custo médio comum não se divide por status disponível/bloqueado');
+
+    const crossWarehouse = await api.saveProduct({ sku: 'TEST-XFER', description: 'Transferência entre armazéns' });
+    await api.createMovement({ type: 'opening', sku: crossWarehouse.sku, quantity: 4, toLocationId: loc.id, unitCost: 5, effectiveAt: '2026-11-10T10:00:00' });
+    const transfer = await api.createMovement({ type: 'transfer', sku: crossWarehouse.sku, quantity: 2, fromLocationId: loc.id, toLocationId: locW2.id, effectiveAt: '2026-11-10T11:00:00' });
+    const transferRows = (await api.balanceRows()).filter(row => row.sku === crossWarehouse.sku);
+    assert(transfer.unitCost === 5 && transferRows.reduce((sum, row) => sum + row.quantity, 0) === 4, 'transferência entre armazéns preserva quantidade e custo unitário');
+    const transferReversal = await api.reverseMovement(transfer.id, 'Teste de estorno da transferência');
+    const afterTransferReversal = (await api.balanceRows()).filter(row => row.sku === crossWarehouse.sku);
+    assert(transferReversal.type === 'transfer' && transferReversal.fromLocationId === locW2.id && transferReversal.toLocationId === loc.id && afterTransferReversal.reduce((sum, row) => sum + row.quantity, 0) === 4, 'estorno de transferência devolve o estoque à origem');
+    const outgoingForReversal = await api.createMovement({ type: 'exit', sku: product.sku, quantity: 1, fromLocationId: loc.id });
+    const outgoingReversal = await api.reverseMovement(outgoingForReversal.id, 'Teste de estorno da saída');
+    assert(outgoingReversal.type === 'adjustment_in' && !outgoingReversal.fromLocationId && outgoingReversal.toLocationId === loc.id, 'estorno de saída usa ajuste positivo somente no endereço de destino');
+    const entryForReversal = await api.createMovement({ type: 'entry', sku: product.sku, quantity: 1, toLocationId: loc.id, unitCost: 2 });
+    const entryReversal = await api.reverseMovement(entryForReversal.id, 'Teste de estorno da entrada');
+    assert(entryReversal.type === 'adjustment_out' && entryReversal.fromLocationId === loc.id && !entryReversal.toLocationId, 'estorno de entrada usa ajuste negativo somente no endereço de origem');
+    await rejects(() => api.createMovement({ type: 'unexpected', sku: product.sku, quantity: 1, toLocationId: loc.id }), 'Tipo de movimentação inválido');
+    await rejects(() => api.createMovement({ type: 'entry', sku: product.sku, quantity: 1, fromLocationId: loc.id, toLocationId: loc.id }), 'não aceita endereço de origem');
+    await rejects(() => api.parseEffectiveAt('31/02/2026'), 'Data efetiva inválida');
+    await rejects(() => api.parseEffectiveAt('2026-02-30T10:00:00'), 'Data efetiva inválida');
+    await rejects(() => api.parseEffectiveAt('2026-11-10T25:00:00'), 'Data efetiva inválida');
+    await rejects(() => api.createMovement({ type: 'exit', sku: product.sku, quantity: 8, fromLocationId: loc.id }), 'Saldo insuficiente');
+    await rejects(() => api.createMovement({ type: 'entry', sku: product.sku, quantity: 1, toLocationId: loc.id, effectiveAt: '2026-11-10T10:30:00' }), 'retroativas');
+
+    const unknown = await api.saveProduct({ sku: 'TEST-UNKNOWN', description: 'Custo não informado' });
+    await api.createMovement({ type: 'opening', sku: unknown.sku, quantity: 4, toLocationId: loc.id, effectiveAt: '2026-11-11T10:00:00' });
+    let unknownBalance = (await api.balanceRows()).find(row => row.sku === unknown.sku);
+    assert(unknownBalance.averageCost === null && unknownBalance.inventoryValue === null, 'entrada sem custo não é interpretada como custo zero');
+    await api.createMovement({ type: 'exit', sku: unknown.sku, quantity: 1, fromLocationId: loc.id, effectiveAt: '2026-11-11T10:01:00' });
+    unknownBalance = (await api.balanceRows()).find(row => row.sku === unknown.sku);
+    assert(unknownBalance.quantity === 3 && unknownBalance.averageCost === null, 'saída não inventa custo quando a cobertura está incompleta');
+
+    const concurrent = await api.saveProduct({ sku: 'TEST-RACE', description: 'Teste concorrente' });
+    await api.createMovement({ type: 'opening', sku: concurrent.sku, quantity: 1, toLocationId: loc.id, unitCost: 1, effectiveAt: '2026-11-12T10:00:00' });
+    const attempts = await Promise.allSettled([
+      api.createMovement({ type: 'exit', sku: concurrent.sku, quantity: 1, fromLocationId: loc.id, effectiveAt: '2026-11-12T10:01:00' }),
+      api.createMovement({ type: 'exit', sku: concurrent.sku, quantity: 1, fromLocationId: loc.id, effectiveAt: '2026-11-12T10:01:00' })
+    ]);
+    assert(attempts.filter(item => item.status === 'fulfilled').length === 1, 'transações concorrentes não consomem saldo acima do disponível');
+
+    const importProduct = await api.saveProduct({ sku: 'TEST-IMPORT', description: 'Importação idempotente' });
+    const importRows = [{ type: 'entry', sku: importProduct.sku, quantity: '2', to: 'A-01', unitCost: '3', effectiveAt: '2026-11-13', reference: 'DOC-1' }];
+    const importA = await api.importRows('movements', importRows, { sourceName: 'teste.csv' });
+    const importB = await api.importRows('movements', importRows, { sourceName: 'teste.csv' });
+    assert(importA.imported === 1 && importB.duplicates === 1, 'reimportação idêntica é detectada sem duplicar estoque');
+    const importBalance = (await api.balanceRows()).find(row => row.sku === importProduct.sku);
+    assert(importBalance.quantity === 2, 'reimportação não altera o saldo pela segunda vez');
+    const reorderedRow = [{ reference: 'DOC-1', effectiveAt: '2026-11-13', unitCost: '3', to: 'A-01', quantity: '2', sku: importProduct.sku, type: 'entry' }];
+    const reorderedImport = await api.importRows('movements', reorderedRow, { sourceName: 'reordenado.csv' });
+    assert(reorderedImport.duplicates === 1, 'detecção de duplicidade não depende da ordem das colunas CSV');
+    const importedProducts = await api.importRows('products', [{ sku: 'TEST-IMPORT-P', description: 'Importado uma vez' }, { sku: 'TEST-IMPORT-P', description: 'Duplicado no mesmo arquivo' }], { sourceName: 'produtos.csv' });
+    assert(importedProducts.imported === 1 && importedProducts.duplicates === 1, 'cadastros mestres repetidos são ignorados como duplicados');
+    const importedProductsAgain = await api.importRows('products', [{ sku: 'TEST-IMPORT-P', description: 'Importado uma vez' }], { sourceName: 'produtos.csv' });
+    assert(importedProductsAgain.duplicates === 1, 'reimportação de produtos não cria erro nem registro duplicado');
+
+    const ambiguous = await api.saveProduct({ sku: 'TEST-AMB', description: 'Endereço ambíguo' });
+    const ambiguousLog = await api.importRows('movements', [{ type: 'entry', sku: ambiguous.sku, quantity: 1, to: 'R-01', effectiveAt: '2026-11-13' }]);
+    assert(ambiguousLog.errors.length === 1 && ambiguousLog.errors[0].message.includes('mais de um armazém'), 'importação rejeita endereço duplicado sem código de armazém');
+
+    const validCsv = window.LFFileImport.parseCSV('SKU;Descrição;Quantidade\r\nA-1;"Caixa; grande";10\r\nB-2;"Item ""especial""";2');
+    assert(validCsv.length === 2 && validCsv[0].Descrição === 'Caixa; grande' && validCsv[1].Descrição === 'Item "especial"', 'parser CSV lê aspas e delimitadores escapados');
+    await rejects(() => window.LFFileImport.parseCSV('SKU;Nome\n1;"sem fechar'), 'não foi fechado');
+    await rejects(() => window.LFFileImport.parseCSV('SKU;sku\n1;2'), 'cabeçalhos duplicados');
+    await rejects(() => window.LFFileImport.parseCSV('SKU;Nome\n1;A;B'), 'campos');
+    assert(window.LFFileImport.excelSerialToIso(46000, false).startsWith('2025-12-'), 'serial de data do Excel é convertido');
+
+    const canvas = document.createElement('canvas'); canvas.width = 32; canvas.height = 24; const ctx = canvas.getContext('2d'); ctx.fillStyle = '#336699'; ctx.fillRect(0, 0, 32, 24);
+    const imageBlob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+    const file = new File([imageBlob], 'amostra.png', { type: 'image/png' });
+    const media = await api.createMedia(file, { name: 'Imagem de teste', category: 'produto', caption: 'Legenda da amostra', alt: 'Retângulo azul', tags: 'teste, imagem' });
+    assert(media.id.startsWith('med-') && media.width === 32 && media.height === 24, 'imagem é otimizada e cadastrada com metadados');
+    const mediaBundle = await api.exportMediaBundle([media.id]);
+    assert(mediaBundle.media.length === 1 && mediaBundle.media_blobs[0].dataUrl.startsWith('data:image/'), 'backup de documentos pode transportar somente as imagens que utiliza');
+    await rejects(() => api.saveProduct({ sku: 'TEST-BAD-MEDIA', description: 'Vínculo inválido', primaryMediaId: 'media-inexistente', mediaIds: ['media-inexistente'] }), 'não existem mais na biblioteca');
+    assert(!(await api.all('products')).some(row => row.sku === 'TEST-BAD-MEDIA'), 'cadastro de produto falha sem deixar registro parcial quando a imagem não existe');
+    await api.saveProduct({ ...product, primaryMediaId: media.id, mediaIds: [media.id] });
+    await api.setEntityMedia('document', 'doc-test-1', [media.id]);
+    assert((await api.getMediaUsage(media.id)).length === 2, 'imagem pode ser reutilizada em produto e documento');
+    await rejects(() => api.deleteMedia(media.id), 'Imagem em uso');
+    const backup = await api.exportBackup();
+    assert(backup.version === 2 && backup.data.media_blobs[0].dataUrl.startsWith('data:image/'), 'backup completo inclui os binários das imagens');
+    await api.restoreBackup(backup);
+    const restoredBlob = await api.getMediaBlob(media.id);
+    assert(restoredBlob && restoredBlob.size > 0, 'restauração recupera o arquivo binário da imagem');
+    const replacementCanvas = document.createElement('canvas'); replacementCanvas.width = 48; replacementCanvas.height = 40; const replacementContext = replacementCanvas.getContext('2d'); replacementContext.fillStyle = '#cc3344'; replacementContext.fillRect(0, 0, 48, 40);
+    const replacementBlob = await new Promise(resolve => replacementCanvas.toBlob(resolve, 'image/png'));
+    await api.replaceMedia(media.id, new File([replacementBlob], 'substituta.png', { type: 'image/png' }));
+    assert((await api.getMediaBlob(media.id)).size > 0 && (await api.getMediaUsage(media.id)).length === 2, 'substituição de arquivo preserva identidade e vínculos');
+
+    output.textContent = `TESTES CONCLUÍDOS: ${results.length}\n${results.join('\n')}`;
+    output.dataset.result = 'passed';
+  } catch (error) {
+    output.textContent = `FALHA: ${error.stack || error.message}\n${results.join('\n')}`;
+    output.dataset.result = 'failed';
+  }
+})();
+</script>
+</body>
+</html>

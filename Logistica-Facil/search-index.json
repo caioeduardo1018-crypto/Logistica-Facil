@@ -1,0 +1,489 @@
+{
+  "version": 1,
+  "generatedAt": "2026-11-17",
+  "items": [
+    {
+      "id": "base-operacional/index.html",
+      "title": "Base Operacional",
+      "url": "base-operacional/index.html",
+      "category": "Ferramenta",
+      "description": "Base Operacional local do Logística Fácil: produtos, armazéns, endereços, estoque e movimentações.",
+      "keywords": [
+        "Base",
+        "Operacional",
+        "local",
+        "Logística",
+        "Fácil",
+        "produtos",
+        "armazéns",
+        "endereços",
+        "estoque",
+        "movimentações"
+      ],
+      "content": "Base Operacional | Logística Fácil OPERAÇÕES · DADOS COMPARTILHADOS Base Operacional Cadastre e importe dados uma vez. Reutilize produtos, endereços, saldos e custos nas ferramentas do portal. Restaurar backup Armazenamento local: os dados ficam neste navegador e dispositivo. Não existe sincronização em nuvem. Faça backups regulares. Produtos ativos — Endereços ativos — SKUs com saldo — Movimentações — Resumo operacional Visão consolidada dos dados cadastrados nesta instalação. Produtos Cadastre SKU, unidade, dimensões, peso e prazo de reposição. Endereçamento Cadastre armazéns e endereços físicos para controlar saldos. Movimentações Registre entradas, saídas, ajustes e transferências com trilha de auditoria. Importação Importe CSV ou XLSX com prévia e relatório de validação por linha. Últimas movimentações Ver todas Cadastro de produtos SKU é a chave única. Produtos com histórico devem ser inativados, não apagados. SKU * Descrição * Categoria Unidade Código de barras Peso unitário Unidade do peso Comprimento Largura Altura Unidade das dimensões Prazo reposição (dias) Fornecedor principal Imagem principal Enviar novas imagens diretamente do cadastro Você também pode adicionar as imagens antes na Biblioteca. Novos produtos precisam de uma imagem principal. Galeria de imagens Use Ctrl no computador ou selecione os itens disponíveis no celular. A imagem principal também será incluída na galeria. Observações Fornecedores Cadastre parceiros para referência nos produtos e consultas futuras. Código Nome / Razão social Documento Armazéns Código Nome Localização Endereços físicos Armazém Código do endereço Zona Corredor Módulo/estante Nível Posição Tipo Estoque por endereço Saldo calculado a partir do livro de movimentações. Livro de movimentações Registros confirmados são preservados. Correções devem ser feitas por estorno e novo lançamento. Tipo Produto / SKU Quantidade Unidade Endereço de origem Endereço de destino Custo unitário (R$) Status Data efetiva Documento / referência Motivo / observação Biblioteca local de imagens Armazene imagens uma vez e reutilize em produtos e documentos. Os arquivos ficam neste navegador. Armazenamento: imagens JPG, PNG ou WebP, até 12 MB por arquivo antes da otimização. Os arquivos são redimensionados quando necessário e guardados como Blob no IndexedDB; não são enviados para servidores. Selecionar imagens * Categoria Descrição (opcional) Legenda (opcional) Texto alternativo Etiquetas Importar dados CSV e XLSX são processados localmente. A importação de movimentações usa o mesmo livro de registros. Tipo de informação Arquivo CSV ou XLSX Planilha XLSX Na primeira versão, é lida a primeira aba da pasta de trabalho. Colunas esperadas Produtos: sku, description, category, unit, weight, length, width, height, leadTimeDays. Armazéns: code, name, location. Endereços: warehouse, code, zone, aisle, rack, level, position, type. Movimentações: type, sku, quantity, from, to, fromWarehouse (opcional quando o endereço for único), toWarehouse (opcional quando o endereço for único), unit, unitCost, effectiveAt, reference, reason. Editar imagem Nome Categoria Descrição Legenda Texto alternativo Etiquetas Substituir arquivo (opcional) A substituição preserva os vínculos existentes com produtos e documentos."
+    },
+    {
+      "id": "consulta/glossario.html",
+      "title": "Glossário logístico",
+      "url": "consulta/glossario.html",
+      "category": "Consulta",
+      "description": "Glossário de siglas e conceitos de Logística.",
+      "keywords": [
+        "Glossário",
+        "logístico",
+        "siglas",
+        "conceitos",
+        "Logística"
+      ],
+      "content": "Glossário logístico | Logística Fácil Consulta Glossário logístico Consulte siglas e conceitos frequentes utilizados nas operações e na gestão da cadeia de suprimentos. ABC Método de classificação que agrupa itens segundo sua contribuição para determinado critério, frequentemente o valor de consumo anual. Acuracidade Grau de correspondência entre registros do sistema e a situação física verificada, conforme unidade de análise definida. Cross-docking Operação em que produtos recebidos são direcionados à expedição com pouca ou nenhuma armazenagem intermediária. Estoque de segurança Quantidade adicional mantida para absorver incertezas de demanda, prazo de reposição ou fornecimento. FIFO / PEPS Regra de saída em que o primeiro item a entrar é o primeiro a sair. FEFO Regra de saída que prioriza o item com vencimento mais próximo. Inventário rotativo Contagem física realizada de forma contínua ou programada por grupos de itens. Lead time Tempo decorrido entre marcos definidos de um processo, como emissão do pedido e recebimento. OTIF Indicador de pedidos entregues no prazo e completos. Packing Preparação, embalagem, identificação e documentação dos itens separados. Picking Atividade de localizar e coletar produtos para formar pedidos. Ponto de pedido Nível de estoque que sinaliza a necessidade de iniciar a reposição, considerando demanda durante o prazo e segurança. RFID Tecnologia de identificação por radiofrequência, usada para identificar e rastrear etiquetas compatíveis. SKU Código de identificação de uma unidade distinta de estoque, considerando características como modelo, tamanho ou variação. TMS Sistema de gerenciamento de transporte. WMS Sistema de gerenciamento de armazém."
+    },
+    {
+      "id": "conteudos/gestao/custos.html",
+      "title": "Custos logísticos",
+      "url": "conteudos/gestao/custos.html",
+      "category": "Conteúdo",
+      "description": "Identificação dos recursos consumidos para movimentar, armazenar e atender pedidos.",
+      "keywords": [
+        "Custos",
+        "logísticos",
+        "Identificação",
+        "dos",
+        "recursos",
+        "consumidos",
+        "para",
+        "movimentar",
+        "armazenar",
+        "atender",
+        "pedidos"
+      ],
+      "content": "Custos logísticos | Logística Fácil Gestão Custos logísticos Identificação dos recursos consumidos para movimentar, armazenar e atender pedidos. Composição dos custos Os custos logísticos podem incluir transporte, armazenagem, movimentação, embalagem, processamento de pedidos, tecnologia, administração, perdas, avarias e manutenção de estoques. A classificação contábil e gerencial varia conforme a empresa. Custos de transporte Podem envolver contratação de frete, combustível, pedágios, manutenção, pneus, mão de obra, seguros, taxas e ociosidade. A análise deve considerar custo total e nível de serviço, não apenas o menor preço por viagem. Custos de estoque Incluem capital imobilizado, espaço, seguros, manuseio, obsolescência, deterioração, perdas e custo de pedidos. Estoque insuficiente também pode gerar ruptura, vendas perdidas e compras emergenciais. Custo total da operação O custo total permite avaliar compensações entre etapas. Uma política que aumenta estoque pode reduzir fretes urgentes; consolidar cargas pode reduzir custo unitário, mas aumentar prazo. Decisões devem considerar as consequências no sistema inteiro. Indicadores de custo Exemplos: custo logístico por pedido, custo de transporte por unidade entregue, custo de armazenagem por posição ocupada e custo logístico como percentual da receita. A base de comparação deve ser estável e explicitada. Aplicação prática Relacione os conceitos com uma operação real: identifique entradas, saídas, recursos, responsáveis, registros, riscos e indicadores. Registre as premissas utilizadas antes de comparar alternativas. Conecte conhecimento e prática: consulte as ferramentas do portal para fazer estimativas e testar cenários. Os resultados são apoio didático e devem ser confrontados com os dados e regras da operação. Conteúdos relacionados Indicadores Transportes Planejamento Todas as ferramentas"
+    },
+    {
+      "id": "conteudos/gestao/indicadores.html",
+      "title": "Indicadores e KPIs logísticos",
+      "url": "conteudos/gestao/indicadores.html",
+      "category": "Conteúdo",
+      "description": "Métricas para acompanhar nível de serviço, produtividade, qualidade e custo.",
+      "keywords": [
+        "Indicadores",
+        "KPIs",
+        "logísticos",
+        "Métricas",
+        "para",
+        "acompanhar",
+        "nível",
+        "serviço",
+        "produtividade",
+        "qualidade",
+        "custo"
+      ],
+      "content": "Indicadores e KPIs logísticos | Logística Fácil Gestão Indicadores e KPIs logísticos Métricas para acompanhar nível de serviço, produtividade, qualidade e custo. Por que medir? Indicadores transformam registros operacionais em informações para acompanhar resultados, identificar desvios e orientar decisões. Um KPI deve ter objetivo, fórmula, unidade, fonte dos dados, frequência, responsável e regra de interpretação. Indicadores frequentes OTIF: percentual de pedidos entregues no prazo e completos. Acuracidade de estoque: proporção de registros ou unidades corretos, conforme critério definido. Tempo de ciclo do pedido: intervalo entre o marco inicial e o final estabelecidos. Giro de estoque: relação entre consumo ou custo das mercadorias vendidas no período e estoque médio, usando bases compatíveis. Custo logístico: gastos logísticos em relação a uma base definida, como receita, pedido ou unidade movimentada. Fórmulas e definições OTIF (%) = (pedidos entregues no prazo e completos ÷ total de pedidos elegíveis) × 100. Acuracidade (%) = (registros corretos ÷ registros verificados) × 100. Tempo médio de ciclo = soma dos tempos medidos ÷ quantidade de pedidos. Cuidados de interpretação Não compare indicadores sem verificar período, escopo, população e fórmula. OTIF por pedido não é necessariamente igual a OTIF por linha. Acuracidade por endereço pode diferir de acuracidade por unidade. Metas devem refletir estratégia, contrato, capacidade e histórico da operação. Como estruturar um painel Defina poucos indicadores ligados a objetivos, apresente resultado e tendência, mostre meta quando houver justificativa, identifique desvios e destaque a ação responsável. Evite painéis com métricas sem dono ou sem decisão associada. Aplicação prática Relacione os conceitos com uma operação real: identifique entradas, saídas, recursos, responsáveis, registros, riscos e indicadores. Registre as premissas utilizadas antes de comparar alternativas. Conecte conhecimento e prática: consulte as ferramentas do portal para fazer estimativas e testar cenários. Os resultados são apoio didático e devem ser confrontados com os dados e regras da operação. Conteúdos relacionados Estoque Transportes Custos Todas as ferramentas"
+    },
+    {
+      "id": "conteudos/gestao/planejamento.html",
+      "title": "Planejamento logístico",
+      "url": "conteudos/gestao/planejamento.html",
+      "category": "Conteúdo",
+      "description": "Alinhamento entre demanda, capacidade, recursos e nível de serviço.",
+      "keywords": [
+        "Planejamento",
+        "logístico",
+        "Alinhamento",
+        "entre",
+        "demanda",
+        "capacidade",
+        "recursos",
+        "nível",
+        "serviço"
+      ],
+      "content": "Planejamento logístico | Logística Fácil Gestão Planejamento logístico Alinhamento entre demanda, capacidade, recursos e nível de serviço. Conceito Planejamento logístico antecipa necessidades de materiais, espaço, pessoas, veículos, tecnologia e capacidade. Ele conecta objetivos estratégicos às rotinas de suprimentos, armazenagem, pedidos e distribuição. Horizontes de decisão Estratégico: localização de instalações, desenho da rede, capacidade estrutural e make-or-buy. Tático: orçamento, política de estoque, contratação de capacidade e planejamento de períodos. Operacional: programação diária, separação, escala de veículos e tratamento de ocorrências. Previsão e demanda A previsão utiliza dados históricos e informações comerciais para estimar necessidades futuras. Deve considerar sazonalidade, promoções, tendências, eventos e incerteza. Previsão não é garantia; por isso, cenários e revisões periódicas são necessários. Capacidade e recursos A capacidade deve ser comparada à carga esperada por período. Gargalos podem ocorrer em docas, equipamentos, espaço, equipes, sistemas, fornecedores ou transporte. Planejar capacidade significa identificar limites e alternativas antes que comprometam o serviço. Rotina de planejamento Prever Estimar necessidades Dimensionar Comparar capacidade Programar Alocar recursos Controlar Medir e revisar Aplicação prática Relacione os conceitos com uma operação real: identifique entradas, saídas, recursos, responsáveis, registros, riscos e indicadores. Registre as premissas utilizadas antes de comparar alternativas. Conecte conhecimento e prática: consulte as ferramentas do portal para fazer estimativas e testar cenários. Os resultados são apoio didático e devem ser confrontados com os dados e regras da operação. Conteúdos relacionados Indicadores Custos Estoque Todas as ferramentas"
+    },
+    {
+      "id": "conteudos/operacoes/armazenagem.html",
+      "title": "Gestão de armazenagem",
+      "url": "conteudos/operacoes/armazenagem.html",
+      "category": "Conteúdo",
+      "description": "Organização física e sistêmica dos materiais: do recebimento à expedição.",
+      "keywords": [
+        "Gestão",
+        "armazenagem",
+        "Organização",
+        "física",
+        "sistêmica",
+        "dos",
+        "materiais",
+        "recebimento",
+        "expedição"
+      ],
+      "content": "Gestão de armazenagem | Logística Fácil Operações Gestão de armazenagem Organização física e sistêmica dos materiais: do recebimento à expedição. Esquema simplificado de áreas e fluxo de um armazém. O que é armazenagem? Armazenagem é o conjunto de atividades destinadas a receber, identificar, conferir, endereçar, guardar, conservar e disponibilizar materiais. Ela deve equilibrar utilização do espaço, segurança, acuracidade, velocidade de atendimento e custo operacional. Etapas do processo Receber Conferência documental e física Identificar Etiquetagem e registro Endereçar Definir posição Guardar Armazenar com segurança Na saída, o fluxo normalmente inclui liberação, separação (picking), consolidação, conferência, embalagem (packing) e expedição. Layout e endereçamento O layout define a posição de docas, corredores, áreas de recebimento, armazenagem, separação e expedição. O endereçamento identifica cada posição física por rua, módulo, nível e vão, ou por outro padrão adotado pela operação. A regra deve ser padronizada, legível e refletida no sistema. Métodos de armazenagem Estantes: adequadas a caixas, unidades e itens de menor porte. Porta-paletes: acesso organizado a cargas paletizadas. Drive-in/drive-through: alta densidade, com menor seletividade. Dinâmico: movimentação por gravidade ou mecanismos de fluxo. Blocado: unidades agrupadas diretamente no piso, conforme limites de empilhamento e acesso. Indicadores de armazenagem Exemplos: ocupação cúbica, produtividade de separação, tempo de ciclo de recebimento, taxa de avarias e acuracidade dos endereços. Nenhum indicador deve ser interpretado isoladamente: ocupação máxima, por exemplo, pode prejudicar acesso e produtividade. Boas práticas Definir padrões de identificação e endereçamento. Separar áreas de recebimento, armazenagem, devolução e expedição. Respeitar limites de carga, empilhamento, circulação e segurança. Registrar movimentações no momento em que ocorrem. Revisar o layout com base em giro, volume, sazonalidade e perfil dos pedidos. Aplicação prática Relacione os conceitos com uma operação real: identifique entradas, saídas, recursos, responsáveis, registros, riscos e indicadores. Registre as premissas utilizadas antes de comparar alternativas. Conecte conhecimento e prática: consulte as ferramentas do portal para fazer estimativas e testar cenários. Os resultados são apoio didático e devem ser confrontados com os dados e regras da operação. Conteúdos relacionados Estoque Pedidos Indicadores Todas as ferramentas"
+    },
+    {
+      "id": "conteudos/operacoes/estoque.html",
+      "title": "Gestão de estoque",
+      "url": "conteudos/operacoes/estoque.html",
+      "category": "Conteúdo",
+      "description": "Controle dos materiais disponíveis e das decisões de reposição ao longo da cadeia.",
+      "keywords": [
+        "Gestão",
+        "estoque",
+        "Controle",
+        "dos",
+        "materiais",
+        "disponíveis",
+        "das",
+        "decisões",
+        "reposição",
+        "longo",
+        "cadeia"
+      ],
+      "content": "Gestão de estoque | Logística Fácil Operações Gestão de estoque Controle dos materiais disponíveis e das decisões de reposição ao longo da cadeia. Curva ABC esquemática; os dados reais devem ser calculados para cada operação. O que é gestão de estoque? É o conjunto de políticas, registros e atividades que define o que manter, quanto manter, onde manter e quando repor. O objetivo é atender à demanda com disponibilidade adequada, evitando excesso, ruptura, perdas e capital imobilizado. Tipos de estoque Matéria-prima: insumos que serão transformados. Produtos em processo: itens em fabricação ou processamento. Produtos acabados: itens disponíveis para venda ou distribuição. Segurança: proteção contra incertezas de demanda ou reposição. Em trânsito: materiais em deslocamento entre pontos da cadeia. Políticas de reposição No sistema de revisão contínua, o estoque é acompanhado e um pedido é acionado quando atinge o ponto de pedido. No sistema de revisão periódica, a posição é avaliada em intervalos definidos. A escolha depende da criticidade, variabilidade, custo de controle e características do fornecimento. Ponto de pedido Uma fórmula simplificada é: Ponto de pedido = demanda média durante o prazo de reposição + estoque de segurança. Exemplo: demanda de 20 unidades/dia, prazo de 5 dias e segurança de 30 unidades → ponto de pedido de 130 unidades. A calculadora do portal utiliza essa relação e permite estimar uma quantidade para atingir uma cobertura desejada. Inventário e acuracidade Inventário é a contagem física dos itens e sua comparação com os registros. Pode ser geral, rotativo ou por amostragem, conforme política e controle adotados. A acuracidade deve explicitar sua unidade de análise: itens, unidades, linhas ou valor financeiro. Classificação ABC A curva ABC organiza os itens segundo sua contribuição para um critério de valor, normalmente o valor de consumo anual. A classificação ajuda a priorizar controle e acompanhamento, mas não substitui a análise de criticidade, prazo de reposição ou risco de fornecimento. Aplicação prática Relacione os conceitos com uma operação real: identifique entradas, saídas, recursos, responsáveis, registros, riscos e indicadores. Registre as premissas utilizadas antes de comparar alternativas. Conecte conhecimento e prática: consulte as ferramentas do portal para fazer estimativas e testar cenários. Os resultados são apoio didático e devem ser confrontados com os dados e regras da operação. Conteúdos relacionados Armazenagem Indicadores Curva-Abc Todas as ferramentas"
+    },
+    {
+      "id": "conteudos/operacoes/pedidos.html",
+      "title": "Processamento de pedidos",
+      "url": "conteudos/operacoes/pedidos.html",
+      "category": "Conteúdo",
+      "description": "Integração das etapas que transformam uma solicitação de compra em uma entrega concluída.",
+      "keywords": [
+        "Processamento",
+        "pedidos",
+        "Integração",
+        "das",
+        "etapas",
+        "que",
+        "transformam",
+        "uma",
+        "solicitação",
+        "compra",
+        "entrega",
+        "concluída"
+      ],
+      "content": "Processamento de pedidos | Logística Fácil Operações Processamento de pedidos Integração das etapas que transformam uma solicitação de compra em uma entrega concluída. Ciclo do pedido O processamento de pedidos reúne atividades comerciais, administrativas e físicas necessárias para atender uma solicitação. O desempenho depende da qualidade dos dados, disponibilidade de estoque, integração entre sistemas, capacidade de separação e confiabilidade da entrega. Etapas típicas Entrada Registrar e validar Reserva Verificar disponibilidade Separação Picking e conferência Entrega Expedir e comprovar Picking e packing Picking é a coleta dos produtos nos endereços de armazenagem para formar o pedido. Pode ser por pedido, por lote, por zona ou por ondas. Packing é a preparação da embalagem, identificação, documentação e proteção da carga antes da expedição. Conferência e expedição A conferência verifica se código, quantidade, lote, validade e condição dos produtos correspondem ao pedido. A expedição organiza volumes, documentação, transportadora, sequência de carregamento e registro da saída. Indicadores do ciclo O tempo de ciclo mede o intervalo entre marcos definidos do pedido. OTIF avalia pedidos entregues no prazo e completos. Também podem ser acompanhadas taxas de erro de separação, pedidos pendentes, devoluções e custo por pedido. É essencial documentar o início e o fim de cada medição. Pontos de controle Validar endereço, cadastro, condição de pagamento e dados fiscais conforme a operação. Sincronizar disponibilidade física e sistêmica. Registrar rupturas, substituições e pedidos parciais. Manter rastreabilidade da separação à confirmação de entrega. Analisar causas de atraso e divergência, não apenas o resultado final. Aplicação prática Relacione os conceitos com uma operação real: identifique entradas, saídas, recursos, responsáveis, registros, riscos e indicadores. Registre as premissas utilizadas antes de comparar alternativas. Conecte conhecimento e prática: consulte as ferramentas do portal para fazer estimativas e testar cenários. Os resultados são apoio didático e devem ser confrontados com os dados e regras da operação. Conteúdos relacionados Estoque Armazenagem Transportes Todas as ferramentas"
+    },
+    {
+      "id": "conteudos/operacoes/transportes.html",
+      "title": "Gestão de transportes",
+      "url": "conteudos/operacoes/transportes.html",
+      "category": "Conteúdo",
+      "description": "Planejamento, execução e controle do deslocamento de mercadorias entre origem e destino.",
+      "keywords": [
+        "Gestão",
+        "transportes",
+        "Planejamento",
+        "execução",
+        "controle",
+        "deslocamento",
+        "mercadorias",
+        "entre",
+        "origem",
+        "destino"
+      ],
+      "content": "Gestão de transportes | Logística Fácil Operações Gestão de transportes Planejamento, execução e controle do deslocamento de mercadorias entre origem e destino. Representação conceitual de uma rota com múltiplas paradas. O papel do transporte O transporte conecta fornecedores, unidades operacionais e clientes. A gestão precisa equilibrar prazo, custo, capacidade, integridade da carga, segurança, rastreabilidade e nível de serviço. Principais modais Rodoviário: flexibilidade e capilaridade; sujeito a condições de tráfego e infraestrutura. Ferroviário: adequado a grandes volumes e fluxos regulares, com dependência da malha disponível. Aquaviário: relevante para grandes volumes e longas distâncias; geralmente possui maior tempo de trânsito. Aéreo: rapidez para cargas urgentes ou de maior valor, com custo geralmente mais elevado. Dutoviário: movimentação contínua de produtos compatíveis com a infraestrutura. Planejamento e roteirização A roteirização define a sequência de visitas e caminhos considerando origem, destinos, janelas de atendimento, capacidade, restrições, distância e tempo. A menor distância nem sempre representa a melhor rota: pedágios, restrições urbanas, disponibilidade de veículos e prioridade dos clientes também importam. Contratação e gestão de frete A contratação deve comparar escopo, preço, prazo, cobertura, capacidade, seguro, regras de cobrança, responsabilidades e indicadores. A cotação precisa considerar as características reais da carga e os requisitos de entrega. Rastreamento e ocorrência O acompanhamento registra eventos como coleta, transferência, saída para entrega, tentativa, entrega e devolução. Ocorrências precisam ter responsável, horário, motivo e ação corretiva, permitindo comunicação e análise. Indicadores de transporte Exemplos: entregas no prazo, custo por entrega, ocupação do veículo, índice de avarias, prazo médio de trânsito, tentativas de entrega e taxa de devolução. As fórmulas e metas devem ser alinhadas à definição operacional de cada empresa. Aplicação prática Relacione os conceitos com uma operação real: identifique entradas, saídas, recursos, responsáveis, registros, riscos e indicadores. Registre as premissas utilizadas antes de comparar alternativas. Conecte conhecimento e prática: consulte as ferramentas do portal para fazer estimativas e testar cenários. Os resultados são apoio didático e devem ser confrontados com os dados e regras da operação. Conteúdos relacionados Pedidos Indicadores Custos Todas as ferramentas"
+    },
+    {
+      "id": "conteudos/sustentabilidade.html",
+      "title": "Logística e sustentabilidade",
+      "url": "conteudos/sustentabilidade.html",
+      "category": "Conteúdo",
+      "description": "Redução de impactos ambientais e aproveitamento responsável de recursos em toda a cadeia.",
+      "keywords": [
+        "Logística",
+        "sustentabilidade",
+        "Redução",
+        "impactos",
+        "ambientais",
+        "aproveitamento",
+        "responsável",
+        "recursos",
+        "toda",
+        "cadeia"
+      ],
+      "content": "Logística e sustentabilidade | Logística Fácil Sustentabilidade Logística e sustentabilidade Redução de impactos ambientais e aproveitamento responsável de recursos em toda a cadeia. Logística verde Busca reduzir os impactos ambientais das atividades logísticas, por exemplo, por meio de melhor ocupação de veículos, planejamento de rotas, redução de embalagens, eficiência energética e controle de resíduos. Logística reversa Organiza o retorno de produtos, embalagens ou materiais após a venda ou o uso, para reaproveitamento, reciclagem, tratamento ou destinação adequada. O fluxo de retorno precisa de canais, critérios de triagem, rastreabilidade e responsabilidades. Economia circular Prioriza manter materiais e produtos em uso por mais tempo, por meio de reparo, reuso, remanufatura e reciclagem. O desenho do produto, a embalagem e a logística de retorno influenciam a viabilidade. Ações práticas Consolidar entregas e reduzir deslocamentos sem carga. Planejar embalagens conforme proteção, volume e possibilidade de reaproveitamento. Medir consumo de combustível e energia. Separar resíduos e estruturar canais de retorno. Monitorar emissões com metodologia e limites claramente definidos. Medição e cuidado Ações sustentáveis devem ser acompanhadas por indicadores e dados comparáveis. Redução de quilômetros, combustível ou material utilizado precisa ser calculada com escopo e período definidos, evitando atribuir benefícios sem evidência. Aplicação prática Relacione os conceitos com uma operação real: identifique entradas, saídas, recursos, responsáveis, registros, riscos e indicadores. Registre as premissas utilizadas antes de comparar alternativas. Conecte conhecimento e prática: consulte as ferramentas do portal para fazer estimativas e testar cenários. Os resultados são apoio didático e devem ser confrontados com os dados e regras da operação. Conteúdos relacionados Transportes Custos Indicadores Todas as ferramentas"
+    },
+    {
+      "id": "conteudos/tecnologia.html",
+      "title": "Tecnologia aplicada à Logística",
+      "url": "conteudos/tecnologia.html",
+      "category": "Conteúdo",
+      "description": "Sistemas e tecnologias que aumentam visibilidade, integração, rastreabilidade e controle das operações.",
+      "keywords": [
+        "Tecnologia",
+        "aplicada",
+        "Logística",
+        "Sistemas",
+        "tecnologias",
+        "que",
+        "aumentam",
+        "visibilidade",
+        "integração",
+        "rastreabilidade",
+        "controle",
+        "das",
+        "operações"
+      ],
+      "content": "Tecnologia aplicada à Logística | Logística Fácil Tecnologia Tecnologia aplicada à Logística Sistemas e tecnologias que aumentam visibilidade, integração, rastreabilidade e controle das operações. Sistemas de gestão WMS (Warehouse Management System): apoia processos de armazém, endereçamento, inventário, separação e expedição. TMS (Transportation Management System): apoia planejamento, contratação, execução, rastreamento e auditoria de transporte. ERP (Enterprise Resource Planning): integra processos corporativos, cadastros, compras, vendas, finanças e estoques. Identificação e rastreabilidade Códigos de barras permitem identificação por leitura óptica. RFID utiliza identificação por radiofrequência e pode permitir leitura sem contato visual direto, conforme etiqueta, antena, ambiente e configuração. A escolha depende de custo, alcance, volume e necessidade de rastreabilidade. IoT e sensores Dispositivos conectados podem coletar localização, temperatura, umidade, vibração, abertura e outras condições. A utilidade depende de conectividade, qualidade do sensor, tratamento de dados e resposta operacional. Automação e inteligência artificial Sistemas automatizados podem apoiar movimentação, classificação, separação e controle. Modelos de IA podem auxiliar previsão, detecção de anomalias e planejamento, mas precisam de dados confiáveis, supervisão, validação e regras de segurança. Critérios para implantação Defina o problema operacional antes de selecionar a tecnologia. Avalie integração, custo total, treinamento, infraestrutura, segurança da informação, disponibilidade, suporte, escalabilidade e indicadores que demonstrarão o resultado. Aplicação prática Relacione os conceitos com uma operação real: identifique entradas, saídas, recursos, responsáveis, registros, riscos e indicadores. Registre as premissas utilizadas antes de comparar alternativas. Conecte conhecimento e prática: consulte as ferramentas do portal para fazer estimativas e testar cenários. Os resultados são apoio didático e devem ser confrontados com os dados e regras da operação. Conteúdos relacionados Planejamento Armazenagem Indicadores Todas as ferramentas"
+    },
+    {
+      "id": "ferramentas/cubagem.html",
+      "title": "Cubagem e peso cubado",
+      "url": "ferramentas/cubagem.html",
+      "category": "Ferramenta",
+      "description": "Calculadora de volume e peso cubado para remessas.",
+      "keywords": [
+        "Cubagem",
+        "peso",
+        "cubado",
+        "Calculadora",
+        "volume",
+        "para",
+        "remessas"
+      ],
+      "content": "Cubagem e peso cubado | Logística Fácil Ferramenta · Transporte Cubagem e peso cubado Calcule o volume total da remessa e compare peso real com peso cubado em uma simulação. m³ Calculadora Dimensões e carga Dimensões em centímetros e pesos em quilogramas. Comprimento (cm) Largura (cm) Altura (cm) Quantidade de volumes iguais Peso real total (kg) Divisor de cubagem (cm³/kg) Parâmetro editável. Confirme com a transportadora. Resultado da simulação Volume total — Peso cubado — Peso considerado — Fórmulas utilizadas Volume (m³) Comprimento × largura × altura × quantidade ÷ 1.000.000. Peso cubado (kg) Volume em cm³ ÷ divisor de cubagem. Peso considerado Maior valor entre peso real e peso cubado. O divisor 6.000 é apenas o valor inicial da simulação. Divisores, arredondamentos, dimensões aferidas e regras de cobrança variam por serviço e contrato. Rever gestão de transportes →"
+    },
+    {
+      "id": "ferramentas/curva-abc.html",
+      "title": "Classificação ABC",
+      "url": "ferramentas/curva-abc.html",
+      "category": "Ferramenta",
+      "description": "Ferramenta de classificação ABC por valor de consumo anual.",
+      "keywords": [
+        "Classificação",
+        "ABC",
+        "Ferramenta",
+        "classificação",
+        "por",
+        "valor",
+        "consumo",
+        "anual"
+      ],
+      "content": "Classificação ABC | Logística Fácil Ferramenta · Estoque Classificação ABC Classifique itens pelo valor de consumo anual e visualize participação e acumulado. Dados dos produtos Informe um código e o valor anual de consumo por linha, separados por ponto e vírgula. Exemplo: ITEM-01;12500 Lista de produtos Limite acumulado da classe A (%) Limite acumulado da classe B (%) Resultado da classificação Valor total — Itens classificados — Produto Valor anual Participação Acumulado Classe A classificação atribui a classe considerando o acumulado anterior ao item e os limites configurados. O item que ultrapassa um limite permanece na classe anterior. Como interpretar Classe A Itens que concentram a maior parcela do valor acumulado, conforme limite escolhido. Classe B Itens intermediários até o segundo limite acumulado. Classe C Itens restantes após o segundo limite. Os limites 80% e 95% são parâmetros iniciais, não uma regra universal. Classificação ABC por valor não mede criticidade operacional. Estudar gestão de estoque →"
+    },
+    {
+      "id": "ferramentas/estoque.html",
+      "title": "Ponto de pedido e reposição",
+      "url": "ferramentas/estoque.html",
+      "category": "Ferramenta",
+      "description": "Calculadora de ponto de pedido e reposição de estoque.",
+      "keywords": [
+        "Ponto",
+        "pedido",
+        "reposição",
+        "Calculadora",
+        "ponto",
+        "estoque"
+      ],
+      "content": "Ponto de pedido e reposição | Logística Fácil Ferramenta · Estoque Ponto de pedido e reposição Estime o nível que sinaliza a necessidade de reposição e uma quantidade para alcançar a cobertura desejada. ROP Calculadora Dados da operação Informe valores em unidades e dias. Demanda média diária (unidades) Prazo de reposição (dias) Estoque de segurança (unidades) Informe o valor definido pela política da operação. Estoque disponível atual (unidades) Cobertura desejada após reposição (dias) Resultado da simulação Ponto de pedido — Quantidade sugerida — Cobertura atual — Fórmulas utilizadas Ponto de pedido Demanda diária × prazo de reposição + estoque de segurança. Estoque-alvo Demanda diária × cobertura desejada + estoque de segurança. Reposição sugerida Máximo entre zero e estoque-alvo menos estoque atual. O cálculo simplificado não considera lote mínimo, múltiplos de compra, pedidos em trânsito, validade ou restrições de fornecedor. Rever gestão de estoque →"
+    },
+    {
+      "id": "ferramentas/frete.html",
+      "title": "Simulador de frete",
+      "url": "ferramentas/frete.html",
+      "category": "Ferramenta",
+      "description": "Simulador de frete rodoviário com composição comercial e piso mínimo parametrizado.",
+      "keywords": [
+        "Simulador",
+        "frete",
+        "rodoviário",
+        "com",
+        "composição",
+        "comercial",
+        "piso",
+        "mínimo",
+        "parametrizado"
+      ],
+      "content": "Simulador de frete | Logística Fácil Ferramentas / Simulador de frete Logística · Transporte rodoviário Simulador de custo de frete Separe piso mínimo, composição comercial, tributos estimados e Vale-Pedágio. Referência regulatória: a ANTT atualizou coeficientes pela Portaria SUROC nº 22/2026, vigente desde 30/09/2026. Esta ferramenta não inclui uma tabela estática: informe ou importe CCD e CC da tabela oficial que corresponda ao tipo de carga, modalidade e composição corretos. Consultar publicação da ANTT . 1. Coeficientes do piso mínimo A fórmula de referência é (distância × CCD) + CC. Os coeficientes abaixo são obrigatoriamente informados pelo usuário, não valores presumidos pelo sistema. Tipo de carga (classificação ANTT) Tabela da ANTT Selecione a tabela correta conforme modalidade de contratação e anexo vigente. Modalidade / identificação do anexo Distância (km) CCD (R$/km) CC (R$) Peso da carga (kg) Capacidade útil do veículo (kg, opcional) Valor da mercadoria (R$) Fonte / tabela Vigência consultada Importar coeficientes em JSON (opcional) Estrutura: {\"CCD\": 0, \"CC\": 0, \"source\": \"Fonte oficial\", \"validFrom\": \"AAAA-MM-DD\", \"cargoType\": \"Granel sólido\", \"table\": \"A\", \"modality\": \"Descrição consultada\"}. Informe os coeficientes efetivamente verificados na fonte oficial. 2. Composição comercial e adicionais Valor comercial base (R$) GRIS (% sobre valor da carga) Ad valorem (% sobre valor da carga) ICMS estimado (%) Modo didático do ICMS Pedágio por eixo e praça (R$) Quantidade de eixos Quantidade de praças Histórico Resultado da simulação Notas regulatórias e limitações O piso mínimo é calculado por distância × CCD + CC, conforme a tabela aplicável. O peso informado permite estimar o frete por tonelada e verificar a capacidade útil declarada, mas não substitui a escolha correta do coeficiente regulamentar. O pedágio/Vale-Pedágio deve ser tratado separadamente e acrescido conforme as regras aplicáveis; não deve ser abatido do piso mínimo. Tributos, lucro, taxas e demais despesas dependem do perfil do transportador e da operação. O campo ICMS desta página é somente uma estimativa configurável, não uma apuração fiscal. GRIS e ad valorem são percentuais ilustrativos informados pelo usuário; confirme bases contratuais e apólices. ANTT — Como calcular · ANTT — Vale-Pedágio obrigatório"
+    },
+    {
+      "id": "ferramentas/index.html",
+      "title": "Ferramentas logísticas",
+      "url": "ferramentas/index.html",
+      "category": "Ferramenta",
+      "description": "Calculadoras e simuladores para atividades logísticas. ",
+      "keywords": [
+        "Ferramentas",
+        "logísticas",
+        "Calculadoras",
+        "simuladores",
+        "para",
+        "atividades"
+      ],
+      "content": "Ferramentas logísticas | Logística Fácil Utilizar Ferramentas logísticas Central de recursos para apoiar tarefas de estoque, armazenagem, transporte, distribuição e gestão. Escolha a atividade, informe dados operacionais e analise os resultados e suas premissas. Importante: os resultados são estimativas de apoio operacional. Use unidades consistentes, valide as premissas e confirme regras específicas com sua empresa, fornecedor ou transportadora. Calculadoras disponíveis Recursos para cálculos recorrentes, análise de desempenho e apoio à tomada de decisão. ROP Estoque Ponto de pedido e reposição Calcule o ponto de pedido a partir da demanda, prazo de reposição e estoque de segurança. Estime uma quantidade para uma cobertura desejada. Abrir calculadora → m³ Transporte Cubagem e peso cubado Calcule volume total, peso cubado e peso considerado na simulação com divisor configurável. Abrir calculadora → % Desempenho Indicadores logísticos Calcule OTIF, acuracidade e tempo médio de ciclo com denominadores explícitos. Abrir calculadora → ABC Estoque Classificação ABC Ordene itens pelo valor de consumo anual, calcule participação acumulada e classifique as classes A, B e C. Abrir classificador → Ferramentas complementares de produtividade Utilitários para cálculos gerais, análise gráfica e organização de dados de trabalho. Abrir laboratório → x-y Plano cartesiano Crie gráficos de funções e marque coordenadas. Abrir → ∑ Calculadora científica Calcule expressões matemáticas em graus ou radianos. Abrir → ▦ Planilha independente Organize células, use fórmulas e exporte arquivos. Abrir → Simuladores operacionais avançados Recursos para apoiar planejamento de distribuição, frete e endereçamento. VRP Distribuição Roteirizador Clarke & Wright Combine pontos de entrega respeitando a capacidade dos veículos, com coordenadas X/Y e comparação de distância. Planejar rotas → R$ Transporte Simulador de custo de frete Separe piso mínimo, adicionais comerciais, estimativa tributária e Vale-Pedágio. Simular frete → ABC² Armazenagem Slotting e ABC cruzada Cruze movimentação e ocupação para apoiar a estratégia de posicionamento de produtos. Analisar posições → Boas práticas de utilização 1. Informe dados confiáveis Use o mesmo período, unidade de medida e escopo em todos os campos relacionados. 2. Confira a fórmula Entenda quais variáveis entram no cálculo e quais premissas foram adotadas. 3. Valide a decisão Compare o resultado com restrições físicas, contratos, políticas e dados reais."
+    },
+    {
+      "id": "ferramentas/indicadores.html",
+      "title": "Calculadora de indicadores",
+      "url": "ferramentas/indicadores.html",
+      "category": "Ferramenta",
+      "description": "Calculadora de OTIF, acuracidade e tempo médio de ciclo.",
+      "keywords": [
+        "Calculadora",
+        "indicadores",
+        "OTIF",
+        "acuracidade",
+        "tempo",
+        "médio",
+        "ciclo"
+      ],
+      "content": "Calculadora de indicadores | Logística Fácil Ferramenta · Desempenho Calculadora de indicadores Calcule três métricas frequentes. Leia as definições para não misturar bases de medição. Dados para os indicadores Total de pedidos elegíveis Pedidos no prazo e completos Registros ou linhas verificados Registros ou linhas corretos Soma dos tempos de ciclo (horas) Quantidade de pedidos medidos Resultados OTIF — Acuracidade — Tempo médio de ciclo — Definições adotadas OTIF Pedidos entregues no prazo E completos ÷ pedidos elegíveis. Acuracidade Registros corretos ÷ registros verificados. Ciclo médio Soma dos tempos ÷ pedidos medidos. O critério de elegibilidade, a unidade de contagem e o marco inicial/final do ciclo precisam ser definidos antes de comparar áreas ou períodos. Consultar referência →"
+    },
+    {
+      "id": "ferramentas/navegador/calculadora.html",
+      "title": "Calculadora científica",
+      "url": "ferramentas/navegador/calculadora.html",
+      "category": "Laboratório",
+      "description": "Calculadora científica local do Logística Fácil.",
+      "keywords": [
+        "Calculadora",
+        "científica",
+        "local",
+        "Logística",
+        "Fácil"
+      ],
+      "content": "Calculadora científica | Logística Fácil Laboratório / Calculadora Laboratório · Cálculo Calculadora científica Uma calculadora para operações aritméticas, potências, raízes e funções matemáticas, executada diretamente no navegador. Expressão Resultado 0 Ângulo trigonométrico Operações disponíveis Aritmética: +, −, ×, ÷ e módulo %. Potência: ^. Funções: sin, cos, tan, asin, acos, atan, sqrt, abs, ln, log, exp, floor, ceil, round, min, max e pow. Constantes: pi e e. Memória: Ans utiliza o último resultado. Exemplos: sqrt(144) + 8^2 , sin(pi/2) ou round(15.678, 2) . As funções trigonométricas usam a unidade selecionada. Histórico recente"
+    },
+    {
+      "id": "ferramentas/navegador/index.html",
+      "title": "Laboratório de navegador",
+      "url": "ferramentas/navegador/index.html",
+      "category": "Laboratório",
+      "description": "Ferramentas independentes de navegador: plano cartesiano, calculadora científica e planilha exportável.",
+      "keywords": [
+        "Laboratório",
+        "navegador",
+        "Ferramentas",
+        "independentes",
+        "plano",
+        "cartesiano",
+        "calculadora",
+        "científica",
+        "planilha",
+        "exportável"
+      ],
+      "content": "Laboratório de navegador | Logística Fácil Área independente · Navegador Laboratório de ferramentas Utilitários de produtividade para cálculos, gráficos e organização de dados. Funcionam no navegador e não exigem cadastro. Separação de finalidade: as calculadoras logísticas continuam na área de Ferramentas. Este laboratório reúne utilitários de uso geral que também podem apoiar análises operacionais e administrativas e atividades administrativas. Escolha uma ferramenta Abra o recurso em uma página própria, mantendo os utilitários gerais separados das ferramentas logísticas. x-y Matemática e análise Plano cartesiano Desenhe funções, ajuste a janela dos eixos, marque coordenadas e exporte o gráfico como imagem PNG. Abrir plano cartesiano → ∑ Cálculo geral Calculadora científica Resolva expressões com parênteses, potências, raízes, funções trigonométricas e histórico de operações. Abrir calculadora → ▦ Dados e produtividade Planilha independente Edite células, faça operações e fórmulas básicas, importe CSV e exporte para XLSX, CSV, TSV, JSON, HTML ou PDF. Abrir planilha → Privacidade e arquivos Como os dados são tratados por estas ferramentas. Processamento local Os cálculos são realizados no próprio navegador. A planilha salva automaticamente uma cópia no armazenamento local do navegador deste dispositivo. Exportações sob seu controle Os arquivos são gerados no navegador e baixados para seu dispositivo. O formato XLSX preserva valores e fórmulas básicas; os demais formatos priorizam compatibilidade e intercâmbio de dados."
+    },
+    {
+      "id": "ferramentas/navegador/planilha.html",
+      "title": "Planilha independente",
+      "url": "ferramentas/navegador/planilha.html",
+      "category": "Laboratório",
+      "description": "Planilha independente no navegador com fórmulas básicas e exportação de arquivos.",
+      "keywords": [
+        "Planilha",
+        "independente",
+        "navegador",
+        "com",
+        "fórmulas",
+        "básicas",
+        "exportação",
+        "arquivos"
+      ],
+      "content": "Planilha independente | Logística Fácil Laboratório / Planilha Laboratório · Organização de dados Planilha independente Uma grade editável para organizar dados, realizar cálculos básicos, importar CSV e exportar seu trabalho em formatos diferentes. Sobre o recurso: é uma planilha leve para tarefas rápidas, não uma reprodução completa do Microsoft Excel. Não inclui macros, tabelas dinâmicas, gráficos de planilha ou colaboração em tempo real. Importar CSV A1 fx Planilha pronta. 15 linhas · 8 colunas Gráficos a partir dos dados Selecione duas colunas: a primeira será usada como categoria e a segunda como série numérica. Intervalo (ex.: A1:B6) Tipo de gráfico Exemplo de intervalo: A1:B6. Os dados são lidos da planilha atual. Exportar arquivo Escolha o formato adequado para abrir, compartilhar ou continuar editando os dados. Excel (.xlsx) Preserva valores e fórmulas básicas para edição em programas compatíveis com Excel. CSV (.csv) Valores calculados em texto delimitado por ponto e vírgula, com codificação UTF-8. TSV (.tsv) Valores em colunas separadas por tabulação, útil para copiar entre aplicativos. JSON (.json) Dados estruturados, incluindo endereço da célula, entrada original e valor calculado. HTML (.html) Gera uma tabela HTML simples que pode ser aberta e consultada no navegador. PDF Abre a impressão do navegador. Selecione “Salvar como PDF” no destino da impressão. Fórmulas básicas Digite uma fórmula começando por = . Exemplos: =A1+B1 — soma de células. =A1*B1 — multiplicação. =SUM(A1:A5) — soma de um intervalo. =AVERAGE(B1:B5) — média. =MIN(C1:C10) e =MAX(C1:C10) — mínimo e máximo. =COUNT(A1:A10) — quantidade de valores numéricos. =IF(A1>10,\"Alto\",\"Baixo\") — condição lógica. =SUMIF(A1:A10,\">5\",B1:B10) — soma por critério. =COUNTIF(A1:A10,\">5\") — contagem por critério. =VLOOKUP(\"P01\",A1:C10,2,FALSE) — busca exata na primeira coluna. =CONCATENATE(A1,\" - \",B1) — união de textos. Como os dados são mantidos A planilha salva automaticamente uma cópia no armazenamento local do navegador. Ela permanece neste perfil e neste dispositivo; limpar os dados do navegador pode removê-la. Exporte um arquivo para criar uma cópia independente. A importação aceita CSV. Para arquivos XLSX, use a exportação da planilha ou importe o CSV correspondente pelo programa de origem."
+    },
+    {
+      "id": "ferramentas/navegador/plano-cartesiano.html",
+      "title": "Plano cartesiano",
+      "url": "ferramentas/navegador/plano-cartesiano.html",
+      "category": "Laboratório",
+      "description": "Criador de plano cartesiano interativo para funções e coordenadas.",
+      "keywords": [
+        "Plano",
+        "cartesiano",
+        "Criador",
+        "plano",
+        "interativo",
+        "para",
+        "funções",
+        "coordenadas"
+      ],
+      "content": "Plano cartesiano | Logística Fácil Laboratório / Plano cartesiano Laboratório · Matemática visual Criador de plano cartesiano Desenhe funções de uma variável, ajuste os limites dos eixos, marque pontos e exporte o resultado para incluir em relatórios e materiais de trabalho. Função(ões) — uma por linha Digite a expressão de y em função de x. Exemplos: x^2, 2*x+1, sqrt(x), sin(x). Funções trigonométricas usam radianos. Eixo X — mínimo Eixo X — máximo Eixo Y — mínimo Eixo Y — máximo Área de plotagem O gráfico é redesenhado quando os limites ou as funções são atualizados. Plano 2D Aguardando gráfico. Adicionar coordenada Marque um ponto específico no plano para destacar uma coordenada. Coordenada X Coordenada Y Expressões aceitas Operadores: +, −, *, /, %, ^ e parênteses. Funções: sin, cos, tan, sqrt, abs, ln, log, exp, min, max e pow. Constantes: pi e e. Exemplos de uso: y = 3*x - 2 , y = x^2 - 4 e y = cos(x) . Para evitar riscos, o editor não executa código JavaScript."
+    },
+    {
+      "id": "ferramentas/roteirizador.html",
+      "title": "Roteirizador",
+      "url": "ferramentas/roteirizador.html",
+      "category": "Ferramenta",
+      "description": "Roteirizador heurístico Clarke & Wright para uma frota capacitada.",
+      "keywords": [
+        "Roteirizador",
+        "heurístico",
+        "Clarke",
+        "Wright",
+        "para",
+        "uma",
+        "frota",
+        "capacitada"
+      ],
+      "content": "Roteirizador | Logística Fácil Ferramentas / Roteirizador Logística · Distribuição Roteirizador Clarke & Wright Monte rotas de entrega com capacidade limitada usando economias de distância em coordenadas cartesianas. Modelo desta versão: distância euclidiana X/Y, demanda por cliente e capacidade uniforme por veículo. Não considera ruas, trânsito, janelas de tempo, restrições de circulação ou tempo de serviço. Dados da operação Depósito — coordenada X Depósito — coordenada Y Capacidade por veículo Veículos disponíveis Clientes (um por linha) Formato: Nome;X;Y;Demanda. Use ponto ou vírgula decimal com separador de campos ponto e vírgula. Histórico Rotas sugeridas Como interpretar O algoritmo começa considerando uma rota individual para cada cliente e calcula a economia potencial de unir pares de clientes. Em seguida, combina rotas pelos extremos, respeitando a capacidade configurada. Economia: distância total das rotas individuais menos distância total das rotas combinadas. Uma heurística pode encontrar uma solução viável sem garantir o menor percurso global. Para roteirização real, utilize uma matriz rodoviária validada."
+    },
+    {
+      "id": "ferramentas/slotting.html",
+      "title": "Slotting e ABC cruzada",
+      "url": "ferramentas/slotting.html",
+      "category": "Ferramenta",
+      "description": "Dimensionamento de armazém por Curva ABC cruzada de giro e ocupação.",
+      "keywords": [
+        "Slotting",
+        "ABC",
+        "cruzada",
+        "Dimensionamento",
+        "armazém",
+        "por",
+        "Curva",
+        "giro",
+        "ocupação"
+      ],
+      "content": "Slotting e ABC cruzada | Logística Fácil Ferramentas / Slotting Logística · Armazenagem Slotting e Curva ABC cruzada Classifique os produtos por giro e espaço ocupado para apoiar o endereçamento do armazém. Critério: o sistema classifica movimentações anuais e volume total ocupado separadamente, depois cruza A/B/C. Não substitui análise de peso, ergonomia, risco, compatibilidade e layout. Limite acumulado da classe A (%) Limite acumulado da classe B (%) Produtos (um por linha) Formato: SKU;movimentações anuais;volume ocupado em m³;peso total em kg opcional. Histórico Recomendações de endereçamento"
+    },
+    {
+      "id": "index.html",
+      "title": "Início",
+      "url": "index.html",
+      "category": "Conteúdo",
+      "description": "Central de ferramentas e funcionalidades para apoiar o profissional de Logística em operações, análise e produtividade.",
+      "keywords": [
+        "Início",
+        "Central",
+        "ferramentas",
+        "funcionalidades",
+        "para",
+        "apoiar",
+        "profissional",
+        "Logística",
+        "operações",
+        "análise",
+        "produtividade"
+      ],
+      "content": "Início | Logística Fácil Central de apoio ao profissional de Logística Ferramentas para planejar, controlar e melhorar operações. O Logística Fácil reúne calculadoras, simuladores, recursos de análise e organização para apoiar atividades de estoque, armazenagem, transporte, distribuição e gestão logística. Acessar ferramentas operacionais → Abrir Base Operacional → Consultar referência técnica 01 Planejamento e suprimentos 02 Recebimento e armazenagem 03 Estoque e processamento 04 Transporte e distribuição Acesso rápido às operações Abra diretamente a ferramenta correspondente à atividade que precisa executar. Ver central completa → ROP Estoque Ponto de pedido e reposição Estime o momento de reposição e a quantidade necessária considerando demanda, prazo e estoque de segurança. Abrir ferramenta → m³ Transporte Cubagem e peso cubado Calcule volume, peso cubado e peso considerado para a simulação de transporte. Calcular cubagem → VRP Distribuição Roteirização de entregas Organize pontos de entrega e proponha rotas respeitando a capacidade da frota. Planejar rotas → R$ Transporte Simulador de custo de frete Separe componentes do frete, adicionais comerciais, estimativas tributárias e pedágio. Simular frete → KPI Desempenho Indicadores logísticos Calcule OTIF, acuracidade e tempo médio de ciclo com parâmetros explícitos. Calcular indicadores → ABC² Armazenagem Slotting e ABC cruzada Analise giro e ocupação para apoiar decisões de posicionamento dos produtos. Analisar posições → Outros recursos de trabalho Utilitários gerais para cálculos, dados, documentação e acompanhamento. ▦ Central de ferramentas Acesse classificadores, calculadoras e simuladores organizados por atividade logística. Ver todas as ferramentas → ∑ Laboratório de navegador Utilize calculadora científica, plano cartesiano e planilha para análises gerais. Abrir laboratório → ▤ Meu conteúdo Registre procedimentos, notas, parâmetros recorrentes e documentos de trabalho. Abrir biblioteca pessoal → ◷ Histórico de operações Consulte cálculos anteriores e recupere os dados das simulações registradas. Consultar histórico → ⌕ Pesquisa global Localize rapidamente ferramentas, conceitos, procedimentos e documentos pessoais. Pesquisar no portal → A Glossário logístico Consulte siglas, indicadores, conceitos e terminologia utilizada nas operações. Consultar glossário → Referência técnica para apoiar decisões Guias de consulta sobre processos, sistemas e práticas da cadeia logística. Operações Armazenagem e movimentação Recebimento, conferência, endereçamento, layout, picking, inventário e expedição. Consultar guia → Operações Gestão de estoque Políticas de reposição, estoque de segurança, inventário e acuracidade. Consultar guia → Operações Pedidos e expedição Registro, separação, conferência, embalagem, expedição e nível de serviço. Consultar guia → Transporte Gestão de transportes Modais, contratação, roteirização, frete, rastreamento e distribuição. Consultar guia → Gestão Indicadores e planejamento KPIs, demanda, capacidade, nível de serviço e planejamento operacional. Consultar referência → Tecnologia Sistemas logísticos WMS, TMS, ERP, RFID, IoT, automação e tecnologias aplicadas. Consultar referência → Uma visão integrada da operação As etapas logísticas dependem umas das outras; decisões locais afetam o resultado total. Suprimentos Planejar e abastecer Recebimento Conferir e registrar Armazenagem Identificar e guardar Distribuição Expedir e entregar Uso profissional: as ferramentas apoiam cálculos e análises. Antes de aplicar um resultado, valide unidades, qualidade dos dados, restrições físicas, procedimentos internos, contratos e regras regulamentares."
+    },
+    {
+      "id": "produtividade/historico.html",
+      "title": "Histórico de operações",
+      "url": "produtividade/historico.html",
+      "category": "Ferramenta",
+      "description": "Histórico local de simulações do Logística Fácil.",
+      "keywords": [
+        "Histórico",
+        "operações",
+        "local",
+        "simulações",
+        "Logística",
+        "Fácil"
+      ],
+      "content": "Histórico de operações | Logística Fácil Produtividade Histórico de operações Consulte, exporte ou exclua simulações salvas neste navegador. Armazenamento local: o histórico fica neste perfil de navegador e neste dispositivo. Não há sincronização automática ou cópia em nuvem. Exporte regularmente uma cópia JSON."
+    },
+    {
+      "id": "tests/browser-self-test.html",
+      "title": "Teste automatizado — Logística Fácil",
+      "url": "tests/browser-self-test.html",
+      "category": "Conteúdo",
+      "description": "Teste automatizado — Logística Fácil Executando testes...",
+      "keywords": [
+        "Teste",
+        "automatizado",
+        "Logística",
+        "Fácil"
+      ],
+      "content": "Teste automatizado — Logística Fácil Executando testes..."
+    }
+  ]
+}

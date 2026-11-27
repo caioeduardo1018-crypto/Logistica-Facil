@@ -1,0 +1,26 @@
+{
+  "id": "./index.html",
+  "name": "Logística Fácil",
+  "short_name": "Logística Fácil",
+  "description": "Central de ferramentas, cálculos e recursos de produtividade para apoiar o profissional de Logística.",
+  "lang": "pt-BR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f7fa",
+  "theme_color": "#102b4e",
+  "icons": [
+    {
+      "src": "./img/pwa-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./img/pwa-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

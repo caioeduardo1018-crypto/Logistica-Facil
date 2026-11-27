@@ -1,0 +1,13 @@
+document.addEventListener('DOMContentLoaded',()=>{
+  const core=window.LogisticaCore,key=core?.HISTORY_KEY,list=document.getElementById('history-list'),count=document.getElementById('history-count');
+  if(!core||!list)return;
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function render(){const items=core.readHistory();count.textContent=`${items.length} registro(s) neste navegador.`;if(!items.length){list.innerHTML='<div class="callout">Nenhuma simulação registrada ainda. Execute uma ferramenta logística para criar o primeiro registro.</div>';return;}
+    list.innerHTML=items.map(item=>`<article class="history-entry" data-id="${esc(item.id)}"><h3>${esc(item.title)}</h3><p class="small-muted">${new Date(item.createdAt).toLocaleString('pt-BR')} · ${esc(item.type)}</p><details><summary>Ver dados da simulação</summary><pre>${esc(JSON.stringify({entradas:item.inputs,resultados:item.results,observacoes:item.notes},null,2))}</pre></details><div class="history-actions"><button class="btn btn-outline btn-small" data-report="${esc(item.id)}">Gerar relatório</button><button class="btn btn-outline btn-small" data-delete="${esc(item.id)}">Excluir registro</button></div></article>`).join('');
+  }
+  list.addEventListener('click',event=>{const report=event.target.closest('[data-report]');const remove=event.target.closest('[data-delete]');const id=report?.dataset.report||remove?.dataset.delete;if(!id)return;const items=core.readHistory(),entry=items.find(x=>x.id===id);if(!entry)return;if(report)core.printReport(entry.title,entry.results,{Data:new Date(entry.createdAt).toLocaleString('pt-BR'),Ferramenta:'Logística Fácil'});else if(remove&&confirm('Excluir este registro do histórico?')){localStorage.setItem(key,JSON.stringify(items.filter(x=>x.id!==id)));render();}});
+  document.getElementById('history-export').addEventListener('click',()=>core.downloadBlob(new Blob([JSON.stringify(core.readHistory(),null,2)],{type:'application/json;charset=utf-8'}),'historico-logistica-facil.json'));
+  document.getElementById('history-print').addEventListener('click',()=>{const items=core.readHistory();core.printReport('Histórico de operações',{Registros:items.length,Operações:items.map(x=>`${new Date(x.createdAt).toLocaleString('pt-BR')} — ${x.title}`).join('\n')},{Gerado:new Date().toLocaleString('pt-BR')});});
+  document.getElementById('history-clear').addEventListener('click',()=>{if(confirm('Apagar todos os registros locais? Esta ação não pode ser desfeita.')){localStorage.removeItem(key);render();}});
+  render();
+});

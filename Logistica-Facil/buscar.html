@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Pesquise ferramentas, operações, referências técnicas e documentos pessoais no Logística Fácil.">
+  <meta name="theme-color" content="#102b4e"><title>Pesquisar | Logística Fácil</title>
+  <link rel="icon" type="image/png" href="img/logistica-facil-logo.png"><link rel="stylesheet" href="CSS/style.css">
+  <script src="JS/app.js" defer></script><script src="JS/search.js" defer></script><link rel="manifest" href="manifest.json">
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+  <a class="brand" href="index.html"><img src="img/logistica-facil-logo.png" alt=""><span><strong>Logística Fácil</strong><small>Conhecimento em movimento</small></span></a>
+  <button class="mobile-menu" aria-expanded="false" aria-controls="main-nav">Menu</button><nav class="main-nav" id="main-nav" aria-label="Navegação principal"><a href="index.html">Início</a><a href="index.html#referencia-tecnica">Conhecimento técnico</a><a href="ferramentas/index.html">Ferramentas</a><a href="ferramentas/navegador/index.html">Laboratório</a><a href="meu-conteudo/index.html">Meu conteúdo</a><a href="consulta/glossario.html">Glossário</a><details class="nav-more" open><summary aria-current="page">Mais</summary><div class="nav-more-menu"><a href="buscar.html" aria-current="page">Pesquisar no portal</a><a href="consulta/glossario.html">Glossário</a><a href="produtividade/historico.html">Histórico</a></div></details><form class="global-search-form" action="buscar.html" method="get" role="search"><label class="visually-hidden" for="global-site-search">Pesquisar no Logística Fácil</label><input id="global-site-search" name="q" type="search" placeholder="Pesquisar..." autocomplete="off"><button type="submit" aria-label="Pesquisar">⌕</button></form></nav>
+</div></header>
+<main class="page-wrap search-page">
+  <div class="page-title"><span class="eyebrow">Pesquisa global</span><h1>Encontre no Logística Fácil</h1><p>Pesquise ferramentas, procedimentos, conceitos do glossário e documentos que você criou.</p></div>
+  <section class="tool-panel search-main-panel" aria-labelledby="search-heading">
+    <h2 id="search-heading">O que você está procurando?</h2>
+    <form id="portal-search-form" class="portal-search-form" role="search">
+      <label class="visually-hidden" for="portal-search-input">Termo de pesquisa</label>
+      <input id="portal-search-input" type="search" name="q" placeholder="Ex.: ponto de pedido, cubagem, roteirização, WMS..." autocomplete="off">
+      <button class="btn btn-primary" type="submit">Pesquisar</button>
+    </form>
+    <div class="search-filter-row">
+      <label for="search-category">Filtrar por área</label>
+      <select id="search-category"><option value="all">Todas as áreas</option><option value="Conteúdo">Conteúdos</option><option value="Ferramenta">Ferramentas</option><option value="Laboratório">Laboratório</option><option value="Consulta">Glossário e consulta</option><option value="Meu conteúdo">Meu conteúdo</option></select>
+      <span id="search-count" class="small-muted" role="status" aria-live="polite"></span>
+    </div>
+    <div id="search-status" class="callout" role="status">Carregando o índice de pesquisa...</div>
+    <div id="search-results" class="search-results" aria-live="polite"></div>
+  </section>
+  <section class="search-tips"><h2>Dicas de pesquisa</h2><div class="grid grid-3"><article class="card"><h3>Pesquise por termos</h3><p>Digite conceitos como estoque de segurança, OTIF, picking ou roteirização.</p></article><article class="card"><h3>Use palavras simples</h3><p>A pesquisa ignora diferenças entre letras maiúsculas, minúsculas e acentos.</p></article><article class="card"><h3>Seus documentos</h3><p>Documentos salvos em Meu conteúdo também aparecem nos resultados deste navegador.</p></article></div></section>
+</main>
+<footer class="site-footer"><div class="footer-inner"><div class="footer-brand"><strong>Logística Fácil</strong><p>Conhecimento, ferramentas e produtividade para a área de Logística.</p><p>Ferramentas de apoio operacional e estimativas. Valide parâmetros, fontes e regras aplicáveis antes do uso operacional.</p></div><div class="footer-column"><b>Explorar</b><a href="index.html#referencia-tecnica">Conteúdos</a><a href="ferramentas/index.html">Ferramentas</a><a href="ferramentas/navegador/index.html">Laboratório</a></div><div class="footer-column"><b>Organizar</b><a href="meu-conteudo/index.html">Meu conteúdo</a><a href="buscar.html">Pesquisar</a><a href="produtividade/historico.html">Histórico</a></div></div><p class="footer-copy">© <span data-current-year>2026</span> Logística Fácil · Dados pessoais armazenados localmente neste navegador.</p></footer>
+</body></html>
